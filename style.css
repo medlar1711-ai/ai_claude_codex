@@ -1,0 +1,291 @@
+/* 
+  전체 페이지 기본 스타일
+  초보자 수업용이므로 각 영역의 역할이 잘 보이도록
+  카드형 레이아웃과 부드러운 색감을 사용했습니다.
+*/
+
+:root {
+  --bg: #f3f7ff;
+  --bg-soft: #eaf1ff;
+  --card: #ffffff;
+  --text: #183153;
+  --muted: #5f6f87;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --success-bg: #e8f7ee;
+  --success-border: #86d39d;
+  --warning-bg: #fff8dc;
+  --warning-border: #e5c55c;
+  --shadow: 0 18px 40px rgba(24, 49, 83, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(37, 99, 235, 0.14), transparent 32%),
+    radial-gradient(circle at top right, rgba(16, 185, 129, 0.11), transparent 28%),
+    linear-gradient(180deg, var(--bg), #ffffff 70%);
+}
+
+.page {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 40px 0 56px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(37, 99, 235, 0.08);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+
+.hero {
+  padding: 32px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 8px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+}
+
+.description {
+  margin-bottom: 22px;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+.divider {
+  border: 0;
+  border-top: 1px solid rgba(24, 49, 83, 0.12);
+  margin: 20px 0;
+}
+
+.instruction {
+  margin-bottom: 18px;
+  font-size: 1rem;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.form {
+  margin-bottom: 18px;
+}
+
+.label {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.input-row {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+}
+
+input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid #c9d6ef;
+  border-radius: 14px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  background: #ffffff;
+}
+
+input[type="text"]:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+.primary-btn {
+  padding: 14px 18px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--primary), #4f7cff);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.22);
+  white-space: nowrap;
+}
+
+.primary-btn:hover {
+  background: linear-gradient(135deg, var(--primary-hover), #3d6df3);
+  transform: translateY(-1px);
+}
+
+.primary-btn:active {
+  transform: translateY(0);
+}
+
+.message-area {
+  min-height: 56px;
+}
+
+.message-box {
+  padding: 14px 16px;
+  border-radius: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.message-success {
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  color: #17633b;
+}
+
+.message-warning {
+  background: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+  color: #7a5e00;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 22px;
+  margin-top: 22px;
+}
+
+.workflow-card,
+.diagram-card {
+  padding: 28px;
+}
+
+.section-desc {
+  margin-bottom: 20px;
+  color: var(--muted);
+}
+
+.step-list {
+  display: grid;
+  gap: 12px;
+}
+
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #f8fbff, #eef5ff);
+  border: 1px solid rgba(37, 99, 235, 0.08);
+}
+
+.step-item p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.step-badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 54px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #dce8ff;
+  color: #2347a0;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.diagram {
+  display: grid;
+  grid-template-columns: repeat(7, auto);
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.diagram-node {
+  padding: 14px 16px;
+  border-radius: 999px;
+  background: #eaf1ff;
+  color: #1e3d78;
+  font-weight: 700;
+  text-align: center;
+  border: 1px solid rgba(37, 99, 235, 0.12);
+  box-shadow: 0 8px 16px rgba(37, 99, 235, 0.08);
+}
+
+.diagram-node.human {
+  background: #eefbf2;
+  color: #1d6b3b;
+}
+
+.arrow {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #7c8ca8;
+}
+
+@media (max-width: 900px) {
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .diagram {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .arrow {
+    transform: rotate(90deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    width: min(100% - 20px, 1120px);
+    padding: 20px 0 32px;
+  }
+
+  .hero,
+  .workflow-card,
+  .diagram-card {
+    padding: 22px;
+  }
+
+  .input-row {
+    flex-direction: column;
+  }
+
+  .primary-btn {
+    width: 100%;
+  }
+}
